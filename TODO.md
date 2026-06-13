@@ -1,0 +1,8 @@
+- [x] Add pagination (pageSize=12) to pizza grid
+- [x] Implement cart (sebet): add-to-cart from PizzaCard
+- [x] Add right-side cart icon with unread/badge count
+- [x] Open left modal from cart icon showing cart items and quantities
+- [x] Show total price in modal (sum of cart items)
+- [x] On add-to-cart: show short “successfuly added” toast on right side
+- [x] Add clear cart button
+- [ ] Test locally (npm run dev) and ensure UI works
