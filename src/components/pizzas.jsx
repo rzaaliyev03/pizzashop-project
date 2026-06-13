@@ -20,27 +20,26 @@ function Pizzas() {
 
 
 
-  const increaseQty = (id) => {
-    setCartList((prev) =>
-      prev.map((item) =>
-        item.id === id ? { ...item, qty: item.qty + 1 } : item
-      )
-    );
+  const increaseQty = (item) => {
+    item.qty ++
+setCartList([...cartList])
   };
 
+ const decreaseQty = (item) => {
+if(item.qty > 1){item.qty --}
+setCartList([...cartList])
+ }
 
 
 
-
-  const decreaseQty = (id) => {
-    setCartList((prev) =>
-      prev
-        .map((item) =>
-          item.id === id ? { ...item, qty: item.qty - 1 } : item
-        )
-        .filter((item) => item.qty > 0)
-    );
-  };
+//   const decreaseQty = (id) => {
+//     setCartList((prev) =>
+//       prev.map((item) =>
+//           item.id === id ? { ...item, qty: item.qty - 1 } : item
+//         )
+// .filter((item) => item.qty > 0)
+//     );
+//   };
 
 
 
@@ -194,7 +193,7 @@ function Pizzas() {
                   <div className="flex gap-2 mt-2">
 
                     <button
-                      onClick={() => decreaseQty(item.id)}
+                      onClick={() => decreaseQty(item)}
                       className="bg-gray-300 px-2 rounded"
                     >
                       -
@@ -203,7 +202,7 @@ function Pizzas() {
                     <span>{item.qty}</span>
 
                     <button
-                      onClick={() => increaseQty(item.id)}
+                      onClick={() => increaseQty(item)}
                       className="bg-gray-300 px-2 rounded"
                     >
                       +
@@ -226,7 +225,7 @@ function Pizzas() {
          
 
 
-         
+
           <div className="border-t p-4 bg-gray-50">
 
             <div className="flex justify-between">

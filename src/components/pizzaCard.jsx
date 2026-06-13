@@ -7,14 +7,14 @@ function PizzaCard({ pizza, cartList, setCartList, setToasts }) {
       const exists = prev.find((item) => item.id === pizza.id);
 
       if (exists) {
-        return prev.map((item) =>
-          item.id === pizza.id
-            ? { ...item, qty: item.qty + 1 }
-            : item
-        );
+       exists.qty ++
+       setCartList([...cartList])
+      }else{
+        pizza.qty = 1
+        setCartList([...cartList , pizza])
       }
 
-      return [...prev, { ...pizza, qty: 1 }];
+     
     });
 // toast
     const id = Date.now();
